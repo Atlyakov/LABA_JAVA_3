@@ -104,16 +104,6 @@ public class CityOne {
     }
 
     @Override
-    public int hashCode() {
-        int sum = 0;
-        for (Path p : paths) {
-            String targetName = (p.getTarget() != null) ? p.getTarget().getName() : null;
-            sum += Objects.hash(targetName, p.getCost());
-        }
-        return sum;
-    }
-
-    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder(name + " [");
         for (int i = 0; i < paths.size(); i++) {
