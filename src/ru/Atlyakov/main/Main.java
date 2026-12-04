@@ -15,7 +15,7 @@ public class Main {
 
     // Задание 1.4 Дроби
     private static void runFractionOneTask(Scanner scanner) {
-        System.out.println("\n--- Задание 1.4: Неизменяемые дроби (ru.Atlyakov.fractions.FractionOne) ---");
+        System.out.println("\n--- Задание 1.4: Неизменяемые дроби");
 
         FractionOne f1 = readFractionOne(scanner, "f1");
         FractionOne f2 = readFractionOne(scanner, "f2");
@@ -52,7 +52,7 @@ public class Main {
 
     // Задание 1.10 Дороги
     private static void runCityOneTask(Scanner scanner) {
-        System.out.println("\n=== Задание: Дороги (ru.Atlyakov.cityes.CityOne) ===");
+        System.out.println("\n=== Задание: Дороги");
         int count = InputValidator.readInt(scanner, "Введите количество городов (не меньше двух): ");
 
         while (count < 2) {
@@ -194,21 +194,21 @@ public class Main {
 
     // Задание 3.1
     private static void runFractionThreeInheritanceCheck() {
-        System.out.println("\n=== Проверка запрета наследования: ru.Atlyakov.fractions.FractionThree ===");
+        System.out.println("\n=== Проверка запрета наследования: ");
 
         boolean isFinal = java.lang.reflect.Modifier.isFinal(FractionThree.class.getModifiers());
         System.out.println("Класс объявлен как final (наследование невозможно): " + isFinal);
-        System.out.println("Попытка написать 'extends ru.Atlyakov.fractions.FractionThree' вызовет ошибку компиляции.");
+        System.out.println("Попытка написать 'extends' вызовет ошибку компиляции.");
     }
 
     // Задание 4.2 Дробь это число
     private static void runFractionFourTask(Scanner scanner) {
-        System.out.println("\n=== Задание: Дробь это число (ru.Atlyakov.fractions.FractionFour extends Number) ===");
+        System.out.println("\n=== Задание: Дробь это число");
 
         FractionFour first = readFractionFour(scanner, "первой дроби");
         FractionFour second = readFractionFour(scanner, "второй дроби");
 
-        // Демонстрация полиморфизма: ru.Atlyakov.fractions.FractionFour как Number
+        // Демонстрация полиморфизма: как Number
         List<Number> numbers = new ArrayList<>();
         numbers.add(first);
         numbers.add(second);
@@ -277,7 +277,7 @@ public class Main {
             System.out.println("\nЭлемент " + i + " из " + count + ":");
             System.out.println("  1 - Целое число (int)");
             System.out.println("  2 - Вещественное число (double)");
-            System.out.println("  3 - Дробь (ru.Atlyakov.fractions.FractionFour)");
+            System.out.println("  3 - Дробь");
 
             int typeChoice = InputValidator.readInt(scanner, "  Выберите тип: ");
             switch (typeChoice) {
@@ -330,15 +330,15 @@ public class Main {
             }
 
             System.out.println("Выберите тип города:");
-            System.out.println("  1. Обычный город (ru.Atlyakov.cityes.CityOne)");
-            System.out.println("  2. Двусторонний город (ru.Atlyakov.cityes.BidirectionalCity)");
+            System.out.println("  1. Обычный город");
+            System.out.println("  2. Двусторонний город");
             int type = InputValidator.readInt(scanner, "Ваш выбор: ");
 
             if (type == 2) {
                 cities.add(new BidirectionalCity(name));
             } else {
                 if (type != 1) {
-                    System.out.println("[!] Неизвестный тип, создан обычный город (ru.Atlyakov.cityes.CityOne).");
+                    System.out.println("[!] Неизвестный тип, создан обычный город.");
                 }
                 cities.add(new CityOne(name));
             }
@@ -348,7 +348,7 @@ public class Main {
             System.out.println("\nТекущие города:");
             for (int i = 0; i < cities.size(); i++) {
                 CityOne c = cities.get(i);
-                String kind = (c instanceof BidirectionalCity) ? "ru.Atlyakov.cityes.BidirectionalCity" : "ru.Atlyakov.cityes.CityOne";
+                String kind = (c instanceof BidirectionalCity) ? "Двусторонний город" : "Обычный город";
                 System.out.println("  " + i + " — " + c + " [" + kind + "]");
             }
 
